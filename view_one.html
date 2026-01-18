@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body class="bg-gradient-to-br from-yellow-50 to-orange-100 min-h-screen flex items-center justify-center">
+    
+    <img src="{{ data.image.url }}" alt="reciepe_img"  clheight="400px" width="450px">
+    <h2>{{ data.reciepe_name }}</h2>
+    <p>
+        {{ data.reciepe_description }}
+    </p>
+    <p>Rating :{{ data.reciepe_rating }}⭐</p>
+    <a href="{% url 'view_rec' %}"><button>go more reciepes</button></a>
+    <a href="{% url 'home' %}"><button>go home</button></a>
+
+    <a href="{% url 'update_rec' rec_id=data.reciepe_id %}"><button>update</button></a>
+    <a href="{% url 'delete_rec' rec_id=data.reciepe_id %}"><button>delete</button></a>
+
+</body>
+</html>

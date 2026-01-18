@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Recipe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-orange-100 to-red-100 min-h-screen flex items-center justify-center">
+
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-xl p-6">
+        
+        <!-- Header -->
+        <h2 class="text-2xl font-bold text-center text-red-600 mb-4">
+            🍲 Add Your Recipe
+        </h2>
+
+
+
+        <!-- Form -->
+        <form action="" method="POST" enctype="multipart/form-data" class="space-y-4">
+            {% csrf_token %}
+
+            <!-- Recipe Name -->
+            <div>
+                <label class="block text-gray-700 font-semibold mb-1">
+                    Recipe Name
+                </label>
+                <input 
+                    type="text" 
+                    name="reciepe_name"
+                    class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-400"
+                    placeholder="Enter recipe name">
+            </div>
+
+            <!-- Description -->
+            <div>
+                <label class="block text-gray-700 font-semibold mb-1">
+                    How to Cook
+                </label>
+                <textarea 
+                    name="Reciepe_desc"
+                    rows="3"
+                    class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-400"
+                    placeholder="Explain the cooking steps"></textarea>
+            </div>
+
+            <!-- Rating -->
+            <div>
+                <label class="block text-gray-700 font-semibold mb-1">
+                    Rate Your Dish
+                </label>
+                <select 
+                    name="rating"
+                    class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-red-400">
+                    <option value="">Select rating</option>
+                    <option value="1">⭐ 1</option>
+                    <option value="2">⭐⭐ 2</option>
+                    <option value="3">⭐⭐⭐ 3</option>
+                    <option value="4">⭐⭐⭐⭐ 4</option>
+                    <option value="5">⭐⭐⭐⭐⭐ 5</option>
+                </select>
+            </div>
+
+            <!-- Image -->
+            <div>
+                <label class="block text-gray-700 font-semibold mb-1">
+                    Upload Dish Image
+                </label>
+                <input 
+                    type="file" 
+                    name="reciepe_img"
+                    class="w-full text-sm text-gray-500
+                           file:mr-4 file:py-2 file:px-4
+                           file:rounded-lg file:border-0
+                           file:bg-red-100 file:text-red-700
+                           hover:file:bg-red-200">
+            </div>
+
+            <!-- Submit Button -->
+            <div>
+                <button 
+                    type="submit"
+                    class="w-full bg-red-500 text-white py-2 rounded-lg font-semibold hover:bg-red-600 transition">
+                    Add Your Recipe 🍽️
+                </button>
+            </div>
+
+         <!-- View Recipes -->
+        <div class="text-center mb-5">
+            <a href="{% url 'view_rec' %}" class="text-blue-600 hover:underline font-medium">
+                View Recipes →
+            </a>
+        </div>
+
+        </form>
+    </div>
+
+</body>
+</html>

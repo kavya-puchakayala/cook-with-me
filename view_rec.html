@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    {% for data in datas %}
+        <h1>{{ data.reciepe_name }}</h1>
+        <span>{{ data.reciepe_description|truncatewords:5 }}</span><a href="{% url 'view_one' id=data.reciepe_id %}">see more</a>
+        <p>{{ data.reciepe_rating }}</p>
+        <img src="{{ data.image.url }}" alt="reciepe_img" height="ring-red-400" width="450px">
+        
+    {% endfor %}
+    <a href="{% url 'home' %}"><button>go back to add reciepe</button></a>
+</body>
+</html>
